@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Loan Default Predictor</title>
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+            margin-top: 50px;
+        }
+        input, select {
+            margin: 5px;
+            padding: 8px;
+        }
+        button {
+            padding: 10px 20px;
+            background-color: #007BFF;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+        .result {
+            margin-top: 20px;
+            font-size: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+<h2>💳 Loan Default Predictor</h2>
+
+<input id="age" type="number" placeholder="Age"><br>
+<select id="sex">
+    <option value="male">Male</option>
+    <option value="female">Female</option>
+</select><br>
+
+<input id="job" type="number" placeholder="Job (0-3)"><br>
+
+<select id="housing">
+    <option value="own">Own</option>
+    <option value="rent">Rent</option>
+    <option value="free">Free</option>
+</select><br>
+
+<select id="saving">
+    <option value="little">Little</option>
+    <option value="moderate">Moderate</option>
+    <option value="rich">Rich</option>
+</select><br>
+
+<select id="checking">
+    <option value="little">Little</option>
+    <option value="moderate">Moderate</option>
+    <option value="rich">Rich</option>
+</select><br>
+
+<input id="credit" type="number" placeholder="Credit Amount"><br>
+<input id="duration" type="number" placeholder="Duration"><br>
+
+<select id="purpose">
+    <option value="car">Car</option>
+    <option value="radio/TV">Radio/TV</option>
+    <option value="education">Education</option>
+</select><br><br>
+
+<button onclick="predict()">Predict</button>
+
+<div class="result" id="result"></div>
+
+<script>
+async function predict() {
+    const data = {
+        "Age": parseInt(document.getElementById("age").value),
+        "Sex": document.getElementById("sex").value,
+        "Job": parseInt(document.getElementById("job").value),
+        "Housing": document.getElementById("housing").value,
+        "Saving accounts": document.getElementById("saving").value,
+        "Checking account": document.getElementById("checking").value,
+        "Credit amount": parseInt(document.getElementById("credit").value),
+        "Duration": parseInt(document.getElementById("duration").value),
+        "Purpose": document.getElementById("purpose").value
+    };
+
+    const response = await fetch("http://127.0.0.1:8000/predict", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify(data)
+    });
+
+    const result = await response.json();
+
+    document.getElementById("result").innerHTML =
+        `Risk: ${result.risk_level} <br> Probability: ${result.default_probability}`;
+}
+</script>
+
+</body>
+</html>
