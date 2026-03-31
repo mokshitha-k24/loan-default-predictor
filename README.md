@@ -68,6 +68,9 @@ python -m uvicorn app.main:app --reload
 Open `index.html` in your browser.
 
 ---
+## 📸 UI Preview
+
+![App Screenshot](screenshot.png)
 
 ## 🔌 API Endpoint
 
